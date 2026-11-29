@@ -74,10 +74,11 @@ const withoutPresentation = ({
   displayName: _displayName,
   accentColor: _accentColor,
   spendBudget: _spendBudget,
+  usageAccess: _usageAccess,
   ...runtime
 }: ProviderInstanceConfig) => runtime;
 
-// Presentation and budget edits keep the instance's sessions alive.
+// Presentation, budget, and usage access edits keep the instance's sessions alive.
 const runtimeEqual = (a: ProviderInstanceConfig, b: ProviderInstanceConfig): boolean =>
   Equal.equals(withoutPresentation(a), withoutPresentation(b));
 
@@ -373,6 +374,7 @@ const buildEntry = Effect.fn("ProviderInstanceRegistry.buildEntry")(function* <R
   }
 
   const childScope = yield* Scope.fork(parentScope);
+  let usageAccess = entry.usageAccess === "allowed";
 
   const createResult = yield* driver
     .create({
@@ -381,6 +383,7 @@ const buildEntry = Effect.fn("ProviderInstanceRegistry.buildEntry")(function* <R
       accentColor: entry.accentColor,
       environment: secrets.environment,
       enabled,
+      usageAccess: Effect.sync(() => usageAccess),
       config:
         secrets.config.length === 0
           ? typedConfig
@@ -411,9 +414,13 @@ const buildEntry = Effect.fn("ProviderInstanceRegistry.buildEntry")(function* <R
     entry,
     driver.metadata.snapshotOmitsDisplayName ? undefined : driver.metadata.displayName,
   );
+  const setLiveEntry = (next: ProviderInstanceConfig) => {
+    setPresentation(next);
+    usageAccess = next.usageAccess === "allowed";
+  };
   return {
     kind: "live" as const,
-    live: { instance, scope: childScope, entry, secrets, setPresentation },
+    live: { instance, scope: childScope, entry, secrets, setPresentation: setLiveEntry },
   };
 });
 
@@ -512,6 +519,13 @@ const makeReconcile = <R>(input: {
             existing.setPresentation(entry);
             builtEntries.set(instanceId, { ...existing, entry });
             presentationChanged = true;
+            if (existing.entry.usageAccess !== entry.usageAccess) {
+              const { snapshot } = existing.instance;
+              yield* (snapshot.refreshUsage ?? snapshot.refresh).pipe(
+                Effect.ignore,
+                Effect.forkIn(existing.scope),
+              );
+            }
           }
           continue;
         }
