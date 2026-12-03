@@ -35,9 +35,9 @@ export function TaskStepsCapsule({
       ? steps.reduce((total, step) => total + (step.durationMs ?? 0), 0)
       : null;
   const statusLabels = {
-    completed: gt("Completed"),
-    running: gt("Running"),
-    pending: gt("Pending"),
+    completed: gt`Completed`,
+    running: gt`Running`,
+    pending: gt`Pending`,
   };
 
   return (
@@ -63,7 +63,7 @@ export function TaskStepsCapsule({
           <CircleDotIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
         )}
         <span className="min-w-0 truncate tabular-nums">
-          {gt("Tasks {done}/{total}", { done, total: steps.length })}
+          {gt`Tasks ${{ done }}/${{ total: steps.length }}`}
         </span>
         {totalDuration === null ? null : (
           <span className="shrink-0 font-normal text-muted-foreground tabular-nums">
@@ -86,7 +86,7 @@ export function TaskStepsCapsule({
             className="max-h-[min(15rem,30dvh)] overflow-y-auto overscroll-contain rounded-xl border border-border bg-popover p-2 text-popover-foreground outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
           >
             <h2 id={`${panelId}-title`} className="px-2 py-1.5 text-xs font-medium">
-              {gt("Task steps")}
+              {gt`Task steps`}
             </h2>
             {explanation ? (
               <p className="px-2 pb-1.5 text-xs/4 wrap-anywhere text-muted-foreground">

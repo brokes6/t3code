@@ -27,11 +27,9 @@ export function spendBudgetDetails(
   return {
     over,
     label: over
-      ? m(msg("{amount} over budget", { amount }))
-      : m(msg("{amount} left of {limit}", { amount, limit: formatUsd(limitUsd, locale) })),
+      ? m(msg`${{ amount }} over budget`)
+      : m(msg`${{ amount }} left of ${{ limit: formatUsd(limitUsd, locale) }}`),
     startsIn:
-      untilStart > 0
-        ? m(msg("Starts in {duration}", { duration: formatDuration(untilStart, m) }))
-        : null,
+      untilStart > 0 ? m(msg`Starts in ${{ duration: formatDuration(untilStart, m) }}`) : null,
   };
 }

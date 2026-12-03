@@ -54,7 +54,7 @@ export function CodexContextWindowSetting({
 
   const saved = Object.hasOwn(windows, model) ? String(windows[model]) : DEFAULT_WINDOW;
   const value = draft ?? saved;
-  const windowItems = [{ value: DEFAULT_WINDOW, label: gt("Model default") }, ...WINDOW_PRESETS];
+  const windowItems = [{ value: DEFAULT_WINDOW, label: gt`Model default` }, ...WINDOW_PRESETS];
   if (!windowItems.some((item) => item.value === saved)) {
     windowItems.push({ value: saved, label: new Intl.NumberFormat(locale).format(Number(saved)) });
   }
@@ -74,8 +74,8 @@ export function CodexContextWindowSetting({
 
   return (
     <SettingsRow
-      title={gt("Context window")}
-      description={gt("Set a token limit for an individual Codex model.")}
+      title={gt`Context window`}
+      description={gt`Set a token limit for an individual Codex model.`}
       managed={managed}
       control={
         <Popover
@@ -89,7 +89,7 @@ export function CodexContextWindowSetting({
           <PopoverTrigger render={<Button variant="outline" size="sm" />}>
             <T>Configure</T>
           </PopoverTrigger>
-          <PopoverPopup align="end" width="md" aria-label={gt("Context window")}>
+          <PopoverPopup align="end" width="md" aria-label={gt`Context window`}>
             <form
               className="grid gap-3"
               onSubmit={(event) => {
@@ -148,9 +148,7 @@ export function CodexContextWindowSetting({
                   </SelectPopup>
                 </Select>
                 <p id={`${id}-hint`} className="text-xs text-muted-foreground">
-                  {gt(
-                    "Applies when the agent session starts or restarts. Codex may cap this value.",
-                  )}
+                  {gt`Applies when the agent session starts or restarts. Codex may cap this value.`}
                 </p>
               </div>
               {saveResult === "failed" ? (
@@ -160,10 +158,10 @@ export function CodexContextWindowSetting({
               ) : null}
               <div className="flex flex-wrap items-center justify-end gap-2">
                 <span role="status" className="me-auto text-xs text-muted-foreground">
-                  {saveResult === "saved" ? gt("Saved") : null}
+                  {saveResult === "saved" ? gt`Saved` : null}
                 </span>
                 <Button size="sm" type="submit" disabled={!canEdit || value === saved}>
-                  {saving ? gt("Saving…") : gt("Save")}
+                  {saving ? gt`Saving…` : gt`Save`}
                 </Button>
               </div>
             </form>

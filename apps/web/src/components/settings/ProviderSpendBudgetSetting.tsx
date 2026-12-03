@@ -46,7 +46,7 @@ export function ProviderSpendBudgetSetting({
   };
   const valid = isBudget(candidate);
   const dirty = Object.keys(edits).length > 0;
-  const labels = { day: gt("Daily"), week: gt("Weekly"), month: gt("Monthly") };
+  const labels = { day: gt`Daily`, week: gt`Weekly`, month: gt`Monthly` };
 
   async function save(next: ProviderSpendBudget | undefined) {
     setPending(true);
@@ -58,14 +58,12 @@ export function ProviderSpendBudgetSetting({
   return (
     <FoldedSettingsSection
       id={sectionId}
-      title={gt("Spend budget")}
+      title={gt`Spend budget`}
       summary={budget ? `${formatUsd(budget.amountUsd, locale)} · ${labels[budget.period]}` : null}
     >
       <div className="grid gap-3 px-3 py-3 sm:px-4">
         <p className="text-xs text-muted-foreground">
-          {gt(
-            "For API keys and custom endpoints. Only priced turns recorded by T3 Code count toward this budget.",
-          )}
+          {gt`For API keys and custom endpoints. Only priced turns recorded by T3 Code count toward this budget.`}
         </p>
         <form
           className="grid w-full max-w-sm gap-2"
@@ -76,7 +74,7 @@ export function ProviderSpendBudgetSetting({
         >
           <fieldset disabled={disabled || pending} className="grid min-w-0 grid-cols-2 gap-2">
             <div className="grid min-w-0 gap-1">
-              <Label htmlFor={`${id}-amount`}>{gt("Amount (USD)")}</Label>
+              <Label htmlFor={`${id}-amount`}>{gt`Amount (USD)`}</Label>
               <Input
                 id={`${id}-amount`}
                 size="sm"
@@ -89,7 +87,7 @@ export function ProviderSpendBudgetSetting({
               />
             </div>
             <div className="grid min-w-0 gap-1">
-              <Label id={`${id}-period`}>{gt("Budget period")}</Label>
+              <Label id={`${id}-period`}>{gt`Budget period`}</Label>
               <Select
                 value={draft.period}
                 disabled={disabled || pending}
@@ -110,7 +108,7 @@ export function ProviderSpendBudgetSetting({
               </Select>
             </div>
             <div className="grid min-w-0 gap-1">
-              <Label htmlFor={`${id}-anchor`}>{gt("Start date")}</Label>
+              <Label htmlFor={`${id}-anchor`}>{gt`Start date`}</Label>
               <Input
                 id={`${id}-anchor`}
                 size="sm"
@@ -120,7 +118,7 @@ export function ProviderSpendBudgetSetting({
               />
             </div>
             <div className="grid min-w-0 gap-1">
-              <Label htmlFor={`${id}-zone`}>{gt("Time zone")}</Label>
+              <Label htmlFor={`${id}-zone`}>{gt`Time zone`}</Label>
               <Input
                 id={`${id}-zone`}
                 size="sm"
@@ -132,7 +130,7 @@ export function ProviderSpendBudgetSetting({
           </fieldset>
           {dirty && !valid ? (
             <p className="text-xs text-muted-foreground">
-              {gt("Enter a positive amount, a valid date, and an IANA time zone.")}
+              {gt`Enter a positive amount, a valid date, and an IANA time zone.`}
             </p>
           ) : null}
           <div className="flex justify-end gap-2">
@@ -144,7 +142,7 @@ export function ProviderSpendBudgetSetting({
                 disabled={disabled || pending}
                 onClick={() => void save(undefined)}
               >
-                {gt("Clear budget")}
+                {gt`Clear budget`}
               </Button>
             ) : null}
             <Button
@@ -153,7 +151,7 @@ export function ProviderSpendBudgetSetting({
               type="submit"
               disabled={disabled || pending || !dirty || !valid}
             >
-              {pending ? gt("Saving…") : gt("Save budget")}
+              {pending ? gt`Saving…` : gt`Save budget`}
             </Button>
           </div>
         </form>

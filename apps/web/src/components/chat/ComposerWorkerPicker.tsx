@@ -1,5 +1,5 @@
 import { MAX_COMPOSER_WORKERS, type ComposerWorkerRequest } from "@t3tools/contracts";
-import { useGT } from "gt-react";
+import { useGT, plural, part } from "gt-react";
 import { CheckIcon, UsersRoundIcon, XIcon } from "lucide-react";
 import { useId, useRef, useState, type RefObject } from "react";
 
@@ -26,13 +26,11 @@ export function ComposerWorkerChip({
   const gt = useGT();
   const model =
     request.model === "inherit"
-      ? gt("Same as main agent")
+      ? gt`Same as main agent`
       : request.model === "auto"
-        ? gt("Agent chooses")
+        ? gt`Agent chooses`
         : request.model.model;
-  const label = gt("{count, plural, one {{count} worker} other {{count} workers}}", {
-    count: request.count,
-  });
+  const label = gt`${plural({ count: request.count }, { one: part`${{ count: request.count }} worker`, other: part`${{ count: request.count }} workers` })}`;
   const summary = (
     <>
       <UsersRoundIcon aria-hidden className="size-3.5 shrink-0" />
@@ -56,7 +54,7 @@ export function ComposerWorkerChip({
           type="button"
           variant="ghost"
           size="icon-xs"
-          aria-label={gt("Remove worker configuration")}
+          aria-label={gt`Remove worker configuration`}
           onClick={onRemove}
         >
           <XIcon />
@@ -132,8 +130,8 @@ function WorkerPickerFields({
   const count = Math.min(requestedCount, max);
   const [selected, setSelected] = useState(modelKey(request?.model ?? "inherit"));
   const choices = [
-    { value: "inherit", label: gt("Same as main agent"), model: "inherit" as const },
-    { value: "auto", label: gt("Agent chooses"), model: "auto" as const },
+    { value: "inherit", label: gt`Same as main agent`, model: "inherit" as const },
+    { value: "auto", label: gt`Agent chooses`, model: "auto" as const },
     ...providers.filter(isProviderInstancePickerReady).flatMap((provider) =>
       provider.models.map((model) => {
         const selection = { instanceId: provider.instanceId, model: model.slug };
@@ -152,23 +150,23 @@ function WorkerPickerFields({
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <UsersRoundIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-          <PopoverTitle>{gt("Add workers")}</PopoverTitle>
+          <PopoverTitle>{gt`Add workers`}</PopoverTitle>
         </div>
         <PopoverClose
           render={<Button type="button" variant="ghost-muted" size="icon-xs" />}
-          aria-label={gt("Cancel")}
+          aria-label={gt`Cancel`}
         >
           <XIcon />
         </PopoverClose>
       </div>
       <p id={descriptionId} className="sr-only">
-        {gt("The main agent assigns work after you send this message.")}
+        {gt`The main agent assigns work after you send this message.`}
       </p>
       <div className="grid gap-2">
         <div className="grid min-w-0 gap-1">
-          <span className="text-xs text-muted-foreground">{gt("Workers")}</span>
+          <span className="text-xs text-muted-foreground">{gt`Workers`}</span>
           <ToggleGroup
-            aria-label={gt("Workers")}
+            aria-label={gt`Workers`}
             className="w-full"
             value={[String(count)]}
             onValueChange={([next]) => {
@@ -191,7 +189,7 @@ function WorkerPickerFields({
           </ToggleGroup>
         </div>
         <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2">
-          <span className="text-xs text-muted-foreground">{gt("Model")}</span>
+          <span className="text-xs text-muted-foreground">{gt`Model`}</span>
           <Select
             value={selected}
             items={choices}
@@ -202,10 +200,10 @@ function WorkerPickerFields({
             <SelectTrigger
               variant="ghost"
               size="compact"
-              aria-label={gt("Worker model")}
+              aria-label={gt`Worker model`}
               className="min-w-0"
             >
-              <SelectValue placeholder={gt("Worker model unavailable")} />
+              <SelectValue placeholder={gt`Worker model unavailable`} />
             </SelectTrigger>
             <SelectPopup {...composerFloatingLayerProps}>
               {choices.map((choice) => (
@@ -228,7 +226,7 @@ function WorkerPickerFields({
           }}
         >
           <CheckIcon />
-          {gt("Apply to this message")}
+          {gt`Apply to this message`}
         </Button>
       </div>
     </div>

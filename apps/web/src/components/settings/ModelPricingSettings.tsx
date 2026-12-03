@@ -44,7 +44,7 @@ export function ModelPricingSettings({
         headerPlacement="outside"
       >
         {models.length === 0 ? (
-          <SettingsRow title={gt("No configured models.")} />
+          <SettingsRow title={gt`No configured models.`} />
         ) : (
           models.map(({ slug, name }) => {
             const customized = Object.hasOwn(settings.usagePriceOverrides, slug);
@@ -53,16 +53,16 @@ export function ModelPricingSettings({
                 key={slug}
                 title={name}
                 description={name === slug ? undefined : slug}
-                status={customized ? gt("Custom price") : gt("Automatic")}
+                status={customized ? gt`Custom price` : gt`Automatic`}
                 control={
                   readOnly ? null : (
                     <Button
                       variant="outline"
                       size="xs"
-                      aria-label={gt("Set price for {model}", { model: slug })}
+                      aria-label={gt`Set price for ${{ model: slug }}`}
                       onClick={() => setModel(slug)}
                     >
-                      {customized ? gt("Edit price") : gt("Set price")}
+                      {customized ? gt`Edit price` : gt`Set price`}
                     </Button>
                   )
                 }

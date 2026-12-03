@@ -167,60 +167,60 @@ function CostItem({
   const [open, setOpen] = useState(false);
   const [priceModel, setPriceModel] = useState<string | null>(null);
   const cost = summary.totalCostUsd === null ? null : formatUsd(summary.totalCostUsd, locale);
-  const title = hasMoreHistory ? gt("Loaded turn cost") : gt("Thread cost");
+  const title = hasMoreHistory ? gt`Loaded turn cost` : gt`Thread cost`;
   const lastTurn = summary.lastTurn;
   const lastTurnDetails =
     lastTurn === null
       ? []
       : [
-          { label: gt("Model"), value: lastTurn.model },
+          { label: gt`Model`, value: lastTurn.model },
           {
-            label: gt("Cost"),
+            label: gt`Cost`,
             value: lastTurn.costUsd === null ? null : formatUsd(lastTurn.costUsd, locale),
           },
           {
-            label: gt("Workers"),
+            label: gt`Workers`,
             value:
               "workerCostUsd" in lastTurn && typeof lastTurn.workerCostUsd === "number"
                 ? formatUsd(lastTurn.workerCostUsd, locale)
                 : null,
           },
           {
-            label: gt("Input tokens"),
+            label: gt`Input tokens`,
             value: lastTurn.inputTokens === null ? null : formatCount(lastTurn.inputTokens, locale),
           },
           {
-            label: gt("Output tokens"),
+            label: gt`Output tokens`,
             value:
               lastTurn.outputTokens === null ? null : formatCount(lastTurn.outputTokens, locale),
           },
           {
-            label: gt("Cache read"),
+            label: gt`Cache read`,
             value:
               lastTurn.cacheReadTokens === null
                 ? null
                 : formatCount(lastTurn.cacheReadTokens, locale),
           },
           {
-            label: gt("Cache write"),
+            label: gt`Cache write`,
             value:
               lastTurn.cacheWriteTokens === null
                 ? null
                 : formatCount(lastTurn.cacheWriteTokens, locale),
           },
           {
-            label: gt("Cache hit"),
+            label: gt`Cache hit`,
             value:
               lastTurn.cacheHitPercent === null
                 ? null
-                : gt("{percent}%", { percent: formatCount(lastTurn.cacheHitPercent, locale) }),
+                : gt`${{ percent: formatCount(lastTurn.cacheHitPercent, locale) }}%`,
           },
           {
-            label: gt("Duration"),
+            label: gt`Duration`,
             value: lastTurn.durationMs === null ? null : formatTurnDuration(lastTurn.durationMs, m),
           },
           {
-            label: gt("Output tokens/s"),
+            label: gt`Output tokens/s`,
             value:
               lastTurn.outputTokensPerSecond === null
                 ? null
@@ -233,7 +233,7 @@ function CostItem({
     <>
       <UsageItem
         title={title}
-        label={gt("{label}: {value}", { label: title, value: cost ?? gt("No cost recorded") })}
+        label={gt`${{ label: title }}: ${{ value: cost ?? gt`No cost recorded` }}`}
         open={open}
         onOpenChange={setOpen}
         trigger={
@@ -247,11 +247,11 @@ function CostItem({
           </>
         }
       >
-        <p className="text-lg leading-none font-semibold">{cost ?? gt("No cost recorded")}</p>
+        <p className="text-lg leading-none font-semibold">{cost ?? gt`No cost recorded`}</p>
         {summary.costByModel.length > 0 ? (
           <dl className="grid grid-cols-[minmax(0,1fr)_minmax(0,8rem)] gap-x-3 gap-y-1">
             {summary.costByModel.map(({ model, costUsd }) => (
-              <UsageDetail key={model ?? ""} label={model ?? gt("Unknown model")}>
+              <UsageDetail key={model ?? ""} label={model ?? gt`Unknown model`}>
                 {formatUsd(costUsd, locale)}
               </UsageDetail>
             ))}
@@ -259,11 +259,11 @@ function CostItem({
         ) : null}
         {summary.hasUntrackedTurns ? (
           <p className="text-muted-foreground">
-            {gt("Turns that finished before cost tracking have no cost.")}
+            {gt`Turns that finished before cost tracking have no cost.`}
           </p>
         ) : null}
         {summary.hasUnpricedTurns ? (
-          <p className="text-muted-foreground">{gt("Some turns have no price or token data.")}</p>
+          <p className="text-muted-foreground">{gt`Some turns have no price or token data.`}</p>
         ) : null}
         {canEditPricing && summary.unpricedModels.length > 0 ? (
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1">
@@ -273,13 +273,13 @@ function CostItem({
                 <Button
                   size="compact"
                   variant="ghost-muted"
-                  aria-label={gt("Set price for {model}", { model })}
+                  aria-label={gt`Set price for ${{ model }}`}
                   onClick={() => {
                     setOpen(false);
                     setPriceModel(model);
                   }}
                 >
-                  {gt("Set price")}
+                  {gt`Set price`}
                 </Button>
               </Fragment>
             ))}
@@ -288,7 +288,7 @@ function CostItem({
         {lastTurn !== null ? (
           <>
             <Separator />
-            <h3 className="font-medium text-muted-foreground">{gt("Last turn")}</h3>
+            <h3 className="font-medium text-muted-foreground">{gt`Last turn`}</h3>
             <dl className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-x-3 gap-y-1">
               {lastTurnDetails.map(({ label, value }) =>
                 value === null ? null : (
@@ -325,11 +325,11 @@ function ContextItem({
   const locale = useLocale();
   const m = useMessages();
   const { used, maxTokens, threshold, tick, tone } = contextWindowDisplay(usage);
-  const title = gt("Context window");
+  const title = gt`Context window`;
   const value =
     used === null
       ? formatContextWindowTokens(usage.usedTokens)
-      : gt("{percent}%", { percent: formatCount(used, locale) });
+      : gt`${{ percent: formatCount(used, locale) }}%`;
   const toneText =
     tone === "error"
       ? "text-error-foreground"
@@ -341,14 +341,14 @@ function ContextItem({
       title={title}
       label={
         used === null
-          ? gt("Context: {usedTokens} tokens used", { usedTokens: value })
-          : gt("Context: {used}% used", { used })
+          ? gt`Context: ${{ usedTokens: value }} tokens used`
+          : gt`Context: ${{ used }}% used`
       }
       align="start"
       trigger={
         <>
           <span className="hidden @min-[21rem]/composer-usage:inline">
-            {gt("Context", { $context: "context window row label" })}
+            {gt({ context: "context window row label" })`Context`}
           </span>
           {used !== null ? (
             <span className="w-8 @min-[25rem]/composer-usage:w-11">
@@ -364,12 +364,10 @@ function ContextItem({
       }
     >
       <p className={cn("text-lg leading-none font-semibold", toneText)}>
-        {used === null
-          ? gt("{usedTokens} tokens used", { usedTokens: value })
-          : gt("{used}% used", { used })}
+        {used === null ? gt`${{ usedTokens: value }} tokens used` : gt`${{ used }}% used`}
       </p>
       <dl className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3">
-        <UsageDetail label={gt("Tokens")}>
+        <UsageDetail label={gt`Tokens`}>
           {maxTokens === null
             ? formatCount(usage.usedTokens, locale)
             : `${formatCount(usage.usedTokens, locale)} / ${formatCount(maxTokens, locale)}`}
@@ -418,8 +416,8 @@ function LimitsItem({
   );
   const primary = fiveHour ?? weekly ?? rows[0];
   if (primary === undefined && credits === undefined) return null;
-  const title = gt("Usage limits");
-  const value = (left: number) => gt("{percent}%", { percent: formatCount(left, locale) });
+  const title = gt`Usage limits`;
+  const value = (left: number) => gt`${{ percent: formatCount(left, locale) }}%`;
   const visible = [
     ...(fiveHour ? [{ row: fiveHour, duration: "5h", color: "stroke-success" }] : []),
     ...(weekly && weekly !== fiveHour
@@ -433,7 +431,7 @@ function LimitsItem({
         title={title}
         label={
           (visible.length > 0 ? visible.map(({ row }) => row) : primary ? [primary] : [])
-            .map(({ label, left }) => gt("{label}: {left}% left", { label, left }))
+            .map(({ label, left }) => gt`${{ label }}: ${{ left }}% left`)
             .join(" · ") || title
         }
         trigger={
@@ -470,7 +468,7 @@ function LimitsItem({
       >
         {primary ? (
           <p className="text-lg leading-none font-semibold">
-            {gt("{left}% left", { left: primary.left })}
+            {gt`${{ left: primary.left }}% left`}
           </p>
         ) : null}
         {rows.length > 0 ? (
@@ -524,7 +522,7 @@ function LimitsItem({
           <>
             {primary ? <Separator /> : null}
             <dl className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3">
-              <UsageDetail label={gt("Reset credits")}>{formatCount(credits, locale)}</UsageDetail>
+              <UsageDetail label={gt`Reset credits`}>{formatCount(credits, locale)}</UsageDetail>
             </dl>
           </>
         ) : null}
